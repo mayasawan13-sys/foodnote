@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5efe5" />
+    <meta name="description" content="把每一餐和它的故事，收藏進自己的食物日記。" />
+    <title>食物日記｜茶巷食箋</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主要導覽">
+        <a class="brand" href="#top" aria-label="茶巷食箋首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M9 23h25a0 0 0 0 1 0 0c0 8-5.6 13-12.5 13S9 31 9 23Z" fill="currentColor" opacity=".15" />
+              <path d="M9 22.5h25c0 8-5.6 13.5-12.5 13.5S9 30.5 9 22.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M34 25h3a4 4 0 0 1 0 8h-5M15 17c-2-2 1-3 0-5M23 17c-2-2 1-3 0-5M31 17c-2-2 1-3 0-5M7 40h31" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>茶巷食箋</strong><small>一頁，記一餐</small></span>
+        </a>
+
+        <div class="sidebar-rule"></div>
+        <p class="nav-caption">我的小日常</p>
+        <a class="nav-item active" href="#journal" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▤</span> 食物日記
+          <span class="nav-dot" aria-hidden="true"></span>
+        </a>
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✳</span>
+          <p>好好吃飯，也好好記得。</p>
+          <small>每一餐，都是生活的註腳。</small>
+        </div>
+        <div class="sidebar-foot"><span class="privacy-dot"></span> 只儲存在這台裝置</div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="mobile-brand">
+          <span class="mobile-mark" aria-hidden="true">茶</span>
+          <span><strong>茶巷食箋</strong><small>一頁，記一餐</small></span>
+          <span class="mobile-private"><i class="privacy-dot"></i> 本機保存</span>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome-row" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE FOOD JOURNAL</p>
+              <h1 id="page-title">把每一餐，<em>好好收藏。</em></h1>
+              <p class="welcome-copy">吃過的美味不只留在記憶裡，也替今天留一張小小食箋。</p>
+            </div>
+            <div class="date-stamp" aria-label="今天日期">
+              <span class="date-stamp-label">今天是</span>
+              <strong id="today-label">—</strong>
+              <span class="stamp-flower" aria-hidden="true">✳</span>
+            </div>
+          </section>
+
+          <section class="stats-row" aria-label="日記摘要">
+            <article class="stat-card stat-main">
+              <span class="stat-icon" aria-hidden="true">✎</span>
+              <div><span class="stat-label">收藏的餐桌時刻</span><strong id="total-count">0 <small>篇</small></strong></div>
+              <span class="stat-decoration" aria-hidden="true">01</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-gold" aria-hidden="true">＄</span>
+              <div><span class="stat-label">本月吃得剛剛好</span><strong id="month-spend">NT$0</strong></div>
+              <span class="stat-sub" id="month-count">本月 0 餐</span>
+            </article>
+            <article class="stat-card stat-quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>日子有滋味，<br />從一頓好好吃飯開始。</p>
+              <span class="quote-line"></span>
+            </article>
+          </section>
+
+          <div class="content-grid">
+            <section class="form-card" id="add-entry" aria-labelledby="form-title">
+              <div class="section-heading form-heading">
+                <div class="heading-icon" aria-hidden="true">＋</div>
+                <div><p class="section-kicker">WRITE A NEW NOTE</p><h2 id="form-title">記下這一餐</h2></div>
+              </div>
+              <p class="form-intro">留住今天的味道，日後翻閱時又是一段小旅行。</p>
+
+              <form id="entry-form">
+                <label class="field-label" for="shop">店家名稱 <span class="required-mark">*</span></label>
+                <div class="input-wrap">
+                  <span class="input-icon" aria-hidden="true">⌂</span>
+                  <input id="shop" name="shop" type="text" maxlength="80" placeholder="例如：巷口的日式食堂" autocomplete="organization" required />
+                </div>
+
+                <label class="field-label" for="food">今天吃了什麼 <span class="required-mark">*</span></label>
+                <div class="input-wrap">
+                  <span class="input-icon food-icon" aria-hidden="true">❋</span>
+                  <input id="food" name="food" type="text" maxlength="100" placeholder="例如：炙燒鮭魚丼" required />
+                </div>
+
+                <div class="field-pair">
+                  <div>
+                    <label class="field-label" for="price">價格 <span class="required-mark">*</span></label>
+                    <div class="input-wrap price-wrap">
+                      <span class="currency-prefix">NT$</span>
+                      <input id="price" name="price" type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="0" required />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="date">用餐日期 <span class="required-mark">*</span></label>
+                    <div class="input-wrap date-wrap">
+                      <input id="date" name="date" type="date" required />
+                    </div>
+                  </div>
+                </div>
+
+                <label class="field-label" for="note">餐後小記 <span class="optional-mark">選填</span></label>
+                <textarea id="note" name="note" rows="3" maxlength="240" placeholder="味道、心情，或是想再訪的理由⋯"></textarea>
+                <div class="form-bottom">
+                  <span class="form-hint"><span aria-hidden="true">✦</span> 所有欄位只留在你的裝置</span>
+                  <button class="submit-button" type="submit"><span aria-hidden="true">＋</span> 收進食箋</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="journal-section" id="journal" aria-labelledby="journal-title">
+              <div class="journal-topline">
+                <div class="section-heading journal-heading">
+                  <div class="heading-icon book-icon" aria-hidden="true">▤</div>
+                  <div><p class="section-kicker">LITTLE MOMENTS, KEPT</p><h2 id="journal-title">我的食物日記</h2></div>
+                </div>
+                <span class="entry-total" id="result-count">0 篇記錄</span>
+              </div>
+              <div class="journal-tools">
+                <label class="search-box" for="search-input">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="search-input" type="search" placeholder="找店家、食物或小記⋯" autocomplete="off" />
+                  <kbd>⌘ K</kbd>
+                </label>
+              </div>
+              <div class="entries-list" id="entries-list" aria-live="polite"></div>
+              <p class="privacy-footnote"><span class="privacy-dot"></span> 你的日記只保存在這個瀏覽器，不會上傳到雲端。</p>
+            </section>
+          </div>
+
+          <footer class="page-footer"><span>用心記下，慢慢回味。</span><span class="footer-flower" aria-hidden="true">✳</span><span>茶巷食箋 <span id="year-label"></span></span></footer>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </body>
+</html>
